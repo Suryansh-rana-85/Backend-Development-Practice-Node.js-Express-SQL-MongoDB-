@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User</title>
+    <!-- <style>
+        * {
+            background-color: rgb(203, 163, 233);
+        }
+    </style> -->
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <h2>You are about to edit this user: <%= user.email %>
+    </h2>
+    <form method="post" action="/user/<%= user.id %>?_method=PATCH">
+        <textarea name="username"><%= user.username %></textarea>
+        <input placeholder="enter password" type="password" name="password" />
+        <button>Edit</button>
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+<%- include("includes/head.ejs"); %>
+
+<body>
+    <h2>Dice gave value <%= diceVal %>
+    </h2>
+    <% if(diceVal == 6) { %>
+        <h3>Nice! roll dice again.</h3>
+    <% } %>
+
+    <%- include("includes/footer.ejs"); %>
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Favicon used here -->
+    <title>ChatBit</title>
+    <link rel="icon" href="https://img.icons8.com/color/48/000000/whatsapp--v1.png" type="image/png">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <button id="themeToggle">
+        <img id="themeIcon" src="/light_mode.svg" alt="Toggle Theme" width="24" height="24">
+    </button>
+
+    <h3>All Chats</h3>
+    <form method="GET" action="/chats/new">
+        <button>Add New</button>
+    </form>
+    <br>
+    <% for(let chat of chats) { %>
+        <div class="chat">
+            <p><b>From:</b> <i>
+                    <%=chat.from%>
+                </i>
+            </p>
+            <div class="msg">
+                <%=chat.msg%>
+                    <br>
+
+                    <form method="GET" action="/chats/<%= chat._id %>/edit">
+                        <button>Edit</button>
+                    </form>
+
+                    <form method="POST" action="/chats/<%= chat.id %>?_method=Delete">
+                        <button>Delete</button>
+                    </form>
+
+                    <form method="GET" action="/chats/<%= chat.id %>">
+                        <button>Show</button>
+                    </form>
+            </div>
+            <p><b>To:</b> <i>
+                    <%=chat.to%>
+                </i>
+            </p>
+            <hr>
+            <p> <!--Show Date and time-->
+                <%= chat.created_at.toString().split(" ")[4] %> <br> <br> 
+                <!-- .split(" ")[4] gives us the time (e.g., 15:43:12) -->
+                <%= chat.created_at.toString().split(" ").slice(0,4).join(" ") %> 
+                <!-- split(" ").slice(0,4).join(" ") gives us the day, month, date, and year (e.g., Tue Jul 22 2025) -->
+            </p>
+        </div>  
+        <br><br>
+    <% } %>
+
+    <script src=" /app.js">
+    </script>
+
+</body>
+
+</html>
